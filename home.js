@@ -1,13 +1,5 @@
 "use strict";
 
-const theme = document.querySelector(".theme");
-
-theme.addEventListener("click", () => {
-  const light = document.body.classList.toggle("light");
-  theme.setAttribute("aria-pressed", String(light));
-  theme.dispatchEvent(new Event("themechange"));
-});
-
 const picker = document.querySelector(".sky-picker");
 const toggle = picker.querySelector(".open-picker");
 const skies = picker.querySelector("#skies");

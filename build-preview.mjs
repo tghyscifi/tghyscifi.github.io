@@ -12,23 +12,23 @@ for (const file of scripts) {
   html = html.replace('<script src="' + file + '"></script>', "<!-- " + file + " -->");
 }
 
-const localImages = /(?<=["'(])(?:\.\/)?(?:[\w\p{L} .-]+\/)*[\w\p{L} .-]+\.(?:jpg|jpeg|png|webp|svg|ico|gif|avif)(?=["')])/giu;
-const images = new Set([html, ...code].join("\n").match(localImages));
+const localAssets = /(?<=["'(])(?:\.\/)?(?:[\w\p{L} .-]+\/)*[\w\p{L} .-]+\.(?:jpg|jpeg|png|webp|svg|ico|gif|avif|woff2)(?=["')])/giu;
+const assets = new Set([html, ...code].join("\n").match(localAssets));
 const contents = new Map();
-for (const path of images) {
+for (const path of assets) {
   const ext = path.split(".").at(-1).toLowerCase();
-  const mime = { jpg: "jpeg", svg: "svg+xml", ico: "x-icon" }[ext] || ext;
+  const mime = { jpg: "image/jpeg", svg: "image/svg+xml", ico: "image/x-icon", woff2: "font/woff2" }[ext] || "image/" + ext;
   const data = await readFile(local(path), "base64");
-  contents.set(path, "data:image/" + mime + ";base64," + data);
+  contents.set(path, "data:" + mime + ";base64," + data);
 }
-const embedImages = text => text.replace(localImages, path => contents.get(path));
-html = embedImages(html);
+const embedAssets = text => text.replace(localAssets, path => contents.get(path));
+html = embedAssets(html);
 if (/<(?:link|img|script)\b[^>]*(?:href|src)="(?!data:)|url\((?!data:)/i.test(html)) {
   throw new Error("存在未打包的资源，请检查文件引用。");
 }
 scripts.forEach((file, i) => {
-  const script = embedImages(code[i]).replace(/<\/script/gi, "<\\/script");
+  const script = embedAssets(code[i]).replace(/<\/script/gi, "<\\/script");
   html = html.replace("<!-- " + file + " -->", () => "<script>\n" + script + "\n</script>");
 });
 await writeFile(local("单页预览.html"), html);
-console.log("单页预览已生成，共 " + images.size + " 张图片，" + Buffer.byteLength(html) + " 字节。");
+console.log("单页预览已生成，共 " + assets.size + " 项资源，" + Buffer.byteLength(html) + " 字节。");

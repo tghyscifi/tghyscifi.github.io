@@ -18,7 +18,9 @@ node build-preview.mjs
 
 ## 素材
 
-社交图标来自 [Simple Icons](https://simpleicons.org/)。网站图标和简介来自[溯月馆](https://tghyscifi.github.io/blog/)和 [Ratomoondp Wiki](https://tghyscifi.github.io/wiki/)。
+标题使用 [Adobe 思源宋体 CN Medium](https://github.com/adobe-fonts/source-han-serif) 的四字子集，字体子集名为 TGHY Title，遵循 [SIL OFL 1.1](fonts/LICENSE.txt)。
+
+社交入口只显示图标，配置中的名称供读屏软件使用。邮箱来自[溯月馆](https://tghyscifi.github.io/blog/)，平台图标来自 [Simple Icons](https://simpleicons.org/)。网站图标和简介来自各站点。
 
 星空照片来自 Unsplash，按 [Unsplash License](https://unsplash.com/license) 使用。
 

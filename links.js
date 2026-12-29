@@ -5,8 +5,7 @@ const siteCopies = {
   "https://tghyscifi.github.io/blog/": {
     name: "溯月馆", description: "探索科幻文学的边界",
     icon: "https://tghyscifi.github.io/blog/favicon/icon-dark.png",
-    lightIcon: "https://tghyscifi.github.io/blog/favicon/icon-light.png",
-    copy: "icons/blog-dark.jpg", lightCopy: "icons/blog-light.jpg"
+    copy: "icons/blog-dark.jpg"
   },
   "https://tghyscifi.github.io/wiki/": {
     name: "Ratomoondp Wiki", description: "欢迎来到这部小说的设定集。",
@@ -35,12 +34,17 @@ function addSocial(item, nav) {
   if (!url) return;
   const link = document.createElement("a");
   link.href = url.href;
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  const template = [...document.querySelectorAll("template[data-network]")].find(el =>
-    url.hostname === el.dataset.network || url.hostname.endsWith("." + el.dataset.network)
-  ) || document.getElementById("social-default");
-  link.append(template.content.cloneNode(true), item.name || url.hostname);
+  const email = url.protocol === "mailto:";
+  link.setAttribute("aria-label", item.name || (email ? "邮箱" : url.hostname));
+  if (!email) {
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
+  const template = email ? document.getElementById("social-email") :
+    [...document.querySelectorAll("template[data-network]")].find(el =>
+      url.hostname === el.dataset.network || url.hostname.endsWith("." + el.dataset.network)
+    ) || document.getElementById("social-default");
+  link.append(template.content.cloneNode(true));
   if (item.icon) {
     const image = new Image();
     image.alt = "";
@@ -74,7 +78,11 @@ async function readSite(url) {
   for (const tag of fragment.content.querySelectorAll('link[rel~="icon"][href]')) {
     const image = new URL(tag.getAttribute("href"), response.url || url);
     if (image.protocol !== "https:" && image.origin !== url.origin) continue;
-    data[tag.media.includes("light") ? "lightIcon" : "icon"] = image.href;
+    if (tag.media.includes("dark")) {
+      data.icon = image.href;
+      break;
+    }
+    if (!tag.media || tag.media === "all") data.icon = image.href;
   }
   return data;
 }
@@ -94,11 +102,9 @@ function addSite(item, portals) {
     heading.textContent = item.name ?? site.name ?? url.hostname;
     subtitle.textContent = item.description ?? site.description ?? url.pathname;
     subtitle.hidden = !subtitle.textContent;
-    const light = document.body.classList.contains("light");
-    const source = (light && item.lightIcon) || item.icon || (light && site.lightIcon) ||
-      site.icon || new URL("/favicon.ico", url).href;
+    const source = item.icon || site.icon || new URL("/favicon.ico", url).href;
     if (pending?.getAttribute("src") === source) return;
-    const copy = (light && local.lightCopy) || local.copy;
+    const copy = local.copy;
     box.textContent = heading.textContent.slice(0, 1).toUpperCase();
     if (copy) {
       const cached = new Image();
@@ -115,7 +121,6 @@ function addSite(item, portals) {
   }
   portals.append(row);
   render();
-  document.querySelector(".theme").addEventListener("themechange", render);
   if (item.name && item.description != null && item.icon) return;
   readSite(url).then(data => {
     Object.assign(site, data);

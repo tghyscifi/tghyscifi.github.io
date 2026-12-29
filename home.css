@@ -1,3 +1,12 @@
+/* Four unmodified glyph outlines from Source Han Serif CN Medium. */
+@font-face {
+  font-family: "TGHY Title";
+  src: url(fonts/title.woff2) format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+57DF, U+5E7B, U+77B3, U+89C2;
+}
 * { box-sizing: border-box }
 :root {
   color-scheme: dark;
@@ -14,20 +23,6 @@
   --focus: #d5edff;
   --gap: 3px;
   --number: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-}
-body.light {
-  color-scheme: light;
-  --text: #131c24;
-  --less: #334554;
-  --muted: #455965;
-  --rule: #192d4838;
-  --hover: #f9fcff59;
-  --empty: #627b952d;
-  --level1: #759caf;
-  --level2: #4f7791;
-  --level3: #264e67;
-  --level4: #0b253b;
-  --focus: #0f3c61;
 }
 body {
   margin: 0;
@@ -75,11 +70,6 @@ body {
     radial-gradient(ellipse max(620px,46vw) 72% at 50% 61%, #050c16ef, #050c16cc 51%, transparent 96%),
     linear-gradient(180deg,#101d2a14 17%,#0a162644 56%,#0309135e 75%,#060c16c4);
 }
-.light .landscape::after {
-  background:
-    radial-gradient(ellipse 53% 66% at 50% 57%, #f6f9fcfa 0%, #e7eef5cb 58%, transparent 100%),
-    linear-gradient(180deg,#f2f7fbe6 0%,#e5edf6a8 48%,#e3ebf3ed 84%,#f1f6fb 100%);
-}
 main {
   width: min(698px, calc(100vw - 64px));
   animation: appear .52s ease-out;
@@ -109,15 +99,14 @@ svg:not(nav svg) {
   display: flex;
   color: var(--less);
 }
-.theme, .open-picker {
+.open-picker {
   width: 44px;
   height: 44px;
   display: grid;
   place-items: center;
 }
-.tools svg { width: 22px; height: 22px; transition: transform .38s }
+.tools svg { width: 22px; height: 22px }
 .tools button:hover, .open-picker[aria-expanded="true"] { color: var(--text) }
-.light .theme svg { transform: rotate(180deg) }
 #skies {
   position: absolute;
   right: 4px;
@@ -131,7 +120,6 @@ svg:not(nav svg) {
   max-height: calc(100svh - 86px);
   overflow: auto;
 }
-.light #skies { background: #eef4fbf5 }
 #skies button {
   display: flex;
   gap: 13px;
@@ -161,29 +149,28 @@ header { text-align: center }
 }
 h1 {
   margin: clamp(14px, 2.1svh, 21px) 0 0;
-  font: 500 clamp(29px, 4.25svh, 38px)/1.32 "Songti SC", "STZhongsong", "Noto Serif SC", SimSun, serif;
-  letter-spacing: .2em;
-  padding-left: .2em;
+  font: 500 clamp(29px, 4.25svh, 38px)/1.32 "TGHY Title", "Source Han Serif CN", "Source Han Serif SC", "Noto Serif SC", "Songti SC", SimSun, serif;
+  letter-spacing: .04em;
+  padding-inline-start: .04em;
 }
 nav {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 0 clamp(14px, 3.5vw, 40px);
+  gap: 0 clamp(8px, 1.6vw, 18px);
   margin: 7px 0 clamp(16px, 2.8svh, 34px);
 }
 nav a {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  min-height: 44px;
-  font-size: 14px;
-  letter-spacing: .025em;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
   color: var(--less);
   transition: color .2s, transform .2s;
 }
-nav svg, nav img { width: 18px; height: 18px; object-fit: contain }
-nav a[href*="bilibili.com"] svg { width: 20px; height: 20px }
+nav svg, nav img { width: 22px; height: 22px; object-fit: contain }
+nav a[href^="mailto:"] svg, nav a[href*="bilibili.com"] svg { width: 24px; height: 24px }
 nav[hidden], .portals[hidden] { display: none }
 .portals {
   display: grid;
@@ -191,7 +178,6 @@ nav[hidden], .portals[hidden] { display: none }
   background: #0b151e35;
   backdrop-filter: blur(10px);
 }
-.light .portals { background: #f9fcff18 }
 .portals a {
   display: flex;
   align-items: center;
@@ -212,7 +198,7 @@ nav[hidden], .portals[hidden] { display: none }
 }
 .icon-box img { width: 100%; height: 100%; object-fit: contain; min-width: 0; min-height: 0 }
 .portals a[href$="/blog/"] .icon-box { background: black }
-body:not(.light) .portals a[href$="/blog/"] .icon-box img { filter: brightness(1.85) }
+.portals a[href$="/blog/"] .icon-box img { filter: brightness(1.85) }
 .portals a > div {
   display: flex;
   flex: 1;
@@ -251,7 +237,6 @@ body:not(.light) .portals a[href$="/blog/"] .icon-box img { filter: brightness(1
   padding: 15px 17px 11px;
   background: #080f19a8;
 }
-.light .calendar-frame { background: #f7fbff88 }
 .year { display: grid; gap: 14px; user-select: none }
 .period {
   display: grid;
@@ -357,7 +342,6 @@ body:not(.light) .portals a[href$="/blog/"] .icon-box img { filter: brightness(1
   padding: 5px;
   flex: none;
 }
-.light .timeline svg { background: #d1deea; color: #35495a }
 .timeline summary::after {
   content: "";
   width: 6px;
@@ -381,7 +365,6 @@ body:not(.light) .portals a[href$="/blog/"] .icon-box img { filter: brightness(1
   font-size: 13px;
 }
 .timeline li a:first-child { color: #8ac6ef; overflow-wrap: anywhere }
-.light .timeline li a:first-child { color: #165083 }
 .timeline li a + a { font-size: 12px; color: var(--less) }
 .timeline li i { width: var(--share); height: 7px; border-radius: 2px; background: var(--level2) }
 .timeline time { text-align: right }
@@ -418,9 +401,9 @@ body:not(.light) .portals a[href$="/blog/"] .icon-box img { filter: brightness(1
   .tools { top: max(8px,env(safe-area-inset-top)); right: max(8px,env(safe-area-inset-right)) }
   .portrait { width: clamp(66px, 9svh, 83px) }
   h1 { margin-top: 13px; font-size: 27px }
-  nav { column-gap: 23px; margin: 4px 0 12px }
-  nav a { font-size: 13px; gap: 6px }
-  nav svg { width: 17px; height: 17px }
+  nav { margin: 4px 0 12px }
+  nav svg, nav img { width: 20px; height: 20px }
+  nav a[href^="mailto:"] svg, nav a[href*="bilibili.com"] svg { width: 22px; height: 22px }
   .portals a { padding: 8px 10px; gap: 13px }
   .portals a > div { flex-direction: column; gap: 1px }
   .portals h2 { font-size: 16px; letter-spacing: .02em }
@@ -448,7 +431,6 @@ body:not(.light) .portals a[href$="/blog/"] .icon-box img { filter: brightness(1
 }
 @media (max-width: 375px) {
   main { width: calc(100vw - 32px) }
-  nav { column-gap: 17px }
   .period { font-size: 10px; grid-template-columns: 24px repeat(var(--columns), minmax(0, 1fr)) }
   .calendar-frame { padding-inline: 8px }
   .timeline li { grid-template-columns: minmax(0,1fr) auto }
