@@ -154,13 +154,15 @@ h1 {
   padding-inline-start: .04em;
 }
 nav {
+  position: relative;
+  z-index: 1;
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
   gap: 0 clamp(8px, 1.6vw, 18px);
-  margin: 7px 0 clamp(16px, 2.8svh, 34px);
+  margin: 7px 0 clamp(21px, 2.8svh, 34px);
 }
-nav a {
+nav :is(a, button) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -169,8 +171,25 @@ nav a {
   color: var(--less);
   transition: color .2s, transform .2s;
 }
+nav :focus-visible { outline-offset: -6px; border-radius: 11px }
 nav svg, nav img { width: 22px; height: 22px; object-fit: contain }
-nav a[href^="mailto:"] svg, nav a[href*="bilibili.com"] svg { width: 24px; height: 24px }
+nav button svg, nav a[href*="bilibili.com"] svg { width: 24px; height: 24px }
+.social-tip {
+  position: absolute;
+  width: max-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  padding: 3px 9px;
+  background: #101a25f5;
+  color: var(--text);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  box-shadow: 0 3px 12px #0004;
+  font: 12px/1.35 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  animation: appear .14s ease-out;
+}
+.social-tip.copied::before { content: "✓"; color: var(--level3); margin-right: 5px }
 nav[hidden], .portals[hidden] { display: none }
 .portals {
   display: grid;
@@ -370,7 +389,7 @@ nav[hidden], .portals[hidden] { display: none }
 .timeline time { text-align: right }
 .sr-only { width: 1px; height: 1px; position: absolute; clip-path: inset(50%); overflow: hidden }
 @media (hover:hover) {
-  nav a:hover { transform: translateY(-2px); color: var(--text) }
+  nav :is(a, button):hover { transform: translateY(-2px); color: var(--text) }
   .portals a:hover { background: var(--hover) }
   .portals a:hover .arrow { transform: translate(2px,-2px); color: var(--text) }
   .record a:hover, .timeline summary:hover span { text-decoration: underline; text-underline-offset: 4px }
@@ -401,9 +420,9 @@ nav[hidden], .portals[hidden] { display: none }
   .tools { top: max(8px,env(safe-area-inset-top)); right: max(8px,env(safe-area-inset-right)) }
   .portrait { width: clamp(66px, 9svh, 83px) }
   h1 { margin-top: 13px; font-size: 27px }
-  nav { margin: 4px 0 12px }
+  nav { margin: 4px 0 21px }
   nav svg, nav img { width: 20px; height: 20px }
-  nav a[href^="mailto:"] svg, nav a[href*="bilibili.com"] svg { width: 22px; height: 22px }
+  nav button svg, nav a[href*="bilibili.com"] svg { width: 22px; height: 22px }
   .portals a { padding: 8px 10px; gap: 13px }
   .portals a > div { flex-direction: column; gap: 1px }
   .portals h2 { font-size: 16px; letter-spacing: .02em }
@@ -446,7 +465,7 @@ nav[hidden], .portals[hidden] { display: none }
   body { padding-block: max(22px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-bottom)) }
   .portrait { width: 70px }
   h1 { margin-top: 13px; font-size: 26px }
-  nav { margin-block: 4px 12px }
+  nav { margin-block: 4px 21px }
   .portals a { padding-block: 9px }
   .record { margin-top: 18px }
   .events { margin-top: 15px }

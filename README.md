@@ -20,7 +20,7 @@ node build-preview.mjs
 
 标题使用 [Adobe 思源宋体 CN Medium](https://github.com/adobe-fonts/source-han-serif) 的四字子集，字体子集名为 TGHY Title，遵循 [SIL OFL 1.1](fonts/LICENSE.txt)。
 
-社交入口只显示图标，配置中的名称供读屏软件使用。邮箱来自[溯月馆](https://tghyscifi.github.io/blog/)，平台图标来自 [Simple Icons](https://simpleicons.org/)。网站图标和简介来自各站点。
+社交入口默认只显示图标，悬停或键盘聚焦时显示平台名。邮箱按钮显示地址，点击即可复制。邮箱来自[溯月馆](https://tghyscifi.github.io/blog/)，平台图标来自 [Simple Icons](https://simpleicons.org/)。网站图标和简介来自各站点。
 
 星空照片来自 Unsplash，按 [Unsplash License](https://unsplash.com/license) 使用。
 

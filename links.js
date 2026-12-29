@@ -29,17 +29,81 @@ function entryURL(value, allowMail = false) {
   return null;
 }
 
+const socialTip = document.createElement("span");
+socialTip.className = "social-tip";
+socialTip.setAttribute("aria-hidden", "true");
+socialTip.hidden = true;
+const copyStatus = document.getElementById("copy-status");
+let tipOwner;
+let tipTimer;
+
+function hideTip() {
+  clearTimeout(tipTimer);
+  socialTip.hidden = true;
+  tipOwner = null;
+  copyStatus.textContent = "";
+}
+
+function positionTip() {
+  if (!tipOwner) return;
+  const center = tipOwner.offsetLeft + tipOwner.offsetWidth / 2;
+  const maxLeft = nav.clientWidth - socialTip.offsetWidth;
+  socialTip.style.left = Math.max(0, Math.min(maxLeft, center - socialTip.offsetWidth / 2)) + "px";
+  socialTip.style.top = tipOwner.offsetTop + tipOwner.offsetHeight - 7 + "px";
+}
+
+function showTip(control, text, copied = false) {
+  hideTip();
+  tipOwner = control;
+  socialTip.textContent = text;
+  socialTip.hidden = false;
+  socialTip.classList.toggle("copied", copied);
+  positionTip();
+  if (copied) {
+    copyStatus.textContent = text;
+    tipTimer = setTimeout(hideTip, 1500);
+  }
+}
+
+async function copyEmail(button, address) {
+  try {
+    await navigator.clipboard.writeText(address);
+  } catch {
+    hideTip();
+    window.prompt("无法自动复制，请手动复制邮箱地址", address);
+    return;
+  }
+  showTip(button, "已复制", true);
+}
+
 function addSocial(item, nav) {
   const url = entryURL(item.url, true);
   if (!url) return;
-  const link = document.createElement("a");
-  link.href = url.href;
   const email = url.protocol === "mailto:";
-  link.setAttribute("aria-label", item.name || (email ? "邮箱" : url.hostname));
-  if (!email) {
+  const link = document.createElement(email ? "button" : "a");
+  let label = item.name || url.hostname;
+  if (email) {
+    try { label = decodeURIComponent(url.pathname).trim(); } catch { return; }
+    if (!label) return;
+    link.type = "button";
+    link.setAttribute("aria-label", "复制邮箱地址 " + label);
+    link.addEventListener("click", () => copyEmail(link, label));
+  } else {
+    link.href = url.href;
+    link.setAttribute("aria-label", label);
     link.target = "_blank";
     link.rel = "noopener noreferrer";
   }
+  link.addEventListener("pointerenter", event => {
+    if (event.pointerType !== "touch") showTip(link, label);
+  });
+  link.addEventListener("focus", () => {
+    if (link.matches(":focus-visible")) showTip(link, label);
+  });
+  link.addEventListener("pointerleave", () => {
+    if (tipOwner === link && !socialTip.classList.contains("copied")) hideTip();
+  });
+  link.addEventListener("blur", () => { if (tipOwner === link) hideTip(); });
   const template = email ? document.getElementById("social-email") :
     [...document.querySelectorAll("template[data-network]")].find(el =>
       url.hostname === el.dataset.network || url.hostname.endsWith("." + el.dataset.network)
@@ -133,4 +197,9 @@ const portals = document.querySelector(".portals");
 for (const social of config.socials) addSocial(social, nav);
 for (const site of config.sites) addSite(site, portals);
 nav.hidden = !nav.childElementCount;
+nav.append(socialTip);
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && tipOwner) hideTip();
+});
+window.addEventListener("resize", positionTip);
 portals.hidden = !portals.childElementCount;

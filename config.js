@@ -5,7 +5,7 @@ window.HOME_CONFIG = {
   background: "alps", // alps 雪峰星夜，dolomites 黑白山谷，deepsky 深蓝星野，milkyway 银河山脊
   base: "https://tghyscifi.github.io/",
 
-  // 社交按钮只显示图标。name 用作读屏标签，也可以加 icon 指定图片地址。
+  // 悬停显示 name，邮箱显示地址，点击邮箱复制。可用 icon 指定图标。
   socials: [
     { name: "邮箱", url: "mailto:tghyscifi@foxmail.com" },
     { name: "GitHub", url: "https://github.com/tghyscifi" },
